@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+      <!-- font -->
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
+        rel="stylesheet"
+      />
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet"
+      />  
+    <title>Sales Report</title>
+</head>
+<body>
+    <button id="btn-toggle" aria-label="Toggle Sidebar">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Overlay background -->
+    <div id="overlay"></div>
+
+    <div class="sidebar">
+        <div class="logo">
+            <img src="image/sunthaitea.jpg" alt="Sun Thai Tea Logo">
+        </div>
+        <ul class="menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="analytics.html" class="active"><i class="fas fa-chart-line"></i> Analytics</a></li>
+            <li><a href="sales_report.html"><i class="fas fa-file-alt"></i> Sales Report</a></li>
+            <li><a href="data.html"><i class="fas fa-database"></i> Data</a></li>
+            <li><a href="contact_us.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <header class="header">
+            <h1>Sales Report</h1>
+            <p>Analyze the financial performance of Sun Thai Tea</p>
+        </header>
+
+        <!-- Filter Section -->
+        <section class="filter-container">
+            <button class="filter-button">
+                <i class="fas fa-filter"></i>
+                <select id="categoryFilter">
+                    <option value="" disabled selected>Choose a month</option>
+                    <option value="clear">Clear</option>
+                </select>
+            </button>
+        </section>
+
+        <!-- Charts Section -->
+        <div class="chart-section">
+            <div class="chart-box">
+                <h3>Production</h3>
+                <canvas id="production-sales-chart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h3>Profit Sales</h3>
+                <canvas id="profit-sales-chart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h3>Turnover</h3>
+                <canvas id="turnover-sales-chart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h3>Operational Cost</h3>
+                <canvas id="operational-cost-sales-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Summary Report Section -->
+        <div class="summary-report">
+            <h3>Summary Report</h3>
+            <p>The total production for the selected period is <span id="total-production-report">0</span>.</p>
+            <p>The total profit for the selected period is <span id="total-profit-report">0</span>.</p>
+            <p>The total turnover for the selected period is <span id="total-turnover-report">0</span>.</p>
+            <p>The total operational cost for the selected period is <span id="total-cost-report">0</span>.</p>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script/config.js"></script>
+    <script src="script/sales_report.js"></script>
+     <!-- === TOGGLE FUNCTION UNTUK SIDEBAR DI MOBILE === -->
+   <!-- Overlay -->
+    <div id="overlay"></div>
+
+    <script>
+    const toggleBtn = document.getElementById("btn-toggle");
+    const sidebar = document.querySelector(".sidebar");
+    const overlay = document.getElementById("overlay");
+    const sidebarLinks = document.querySelectorAll(".sidebar .menu a");
+
+    toggleBtn.addEventListener("click", () => {
+        sidebar.classList.add("active");
+        overlay.style.display = "block";
+        toggleBtn.classList.add("hide");
+    });
+
+    overlay.addEventListener("click", () => {
+        sidebar.classList.remove("active");
+        overlay.style.display = "none";
+        toggleBtn.classList.remove("hide");
+    });
+
+    sidebarLinks.forEach(link => {
+        link.addEventListener("click", () => {
+        if (window.innerWidth <= 768) {
+            sidebar.classList.remove("active");
+            overlay.style.display = "none";
+            toggleBtn.classList.remove("hide");
+        }
+        });
+    });
+    </script>
+
+</body>
+</html>

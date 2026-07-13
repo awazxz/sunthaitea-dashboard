@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Contact Us</title>
+</head>
+<body>
+    <button id="btn-toggle" aria-label="Toggle Sidebar">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="sidebar">
+        <div class="logo">
+            <img src="image/sunthaitea.jpg" alt="Sun Thai Tea Logo">
+        </div>
+        <ul class="menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+            <li><a href="sales_report.html"><i class="fas fa-file-alt"></i> Sales Report</a></li>
+            <li><a href="data.html"><i class="fas fa-database"></i> Data</a></li>
+            <li><a href="contact_us.html" class="active"><i class="fas fa-envelope"></i> Contact Us</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <header class="header">
+            <h1>Contact Us</h1>
+            <p>Feel free to reach out to Sun Thai Tea management using the form below</p>
+        </header>
+
+        <div class="contact-container">
+            <!-- Bagian Kiri: Management Information & Form -->
+            <div class="contact-left">
+                <div class="contact-info">
+                    <h3>Management Information</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> <strong>Address :</strong> Kwala Bingai, Stabat, Langkat Regency, North Sumatra 20811</p>
+                    <p><i class="fas fa-phone"></i> <strong>Phone :</strong> +62  821-7403-1202</p>
+                    <p><i class="fas fa-envelope"></i> <strong>Email :</strong> contact@sunthaitea.com</p>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+
+                    <!-- TAMBAHAN: Gunakan endpoint Formspree dan tambahkan id untuk form -->
+                    <form id="contactForm" action="https://formspree.io/f/xeokpewg" method="POST">
+                        <label for="name">Name :</label>
+                        <input type="text" id="name" name="name" required>
+        
+                        <label for="email">Email :</label>
+                        <input type="email" id="email" name="email" required>
+        
+                        <label for="message">Message :</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+        
+                        <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    </form>
+                </div>
+            </div>
+        
+            <!-- Bagian Kanan: Gambar -->
+            <div class="contact-right">
+                <img src="image/contact.png" alt="Contact Image">
+            </div>
+        </div>    
+
+        <!-- POPUP untuk konfirmasi kirim pesan -->
+        <div id="popup" style="
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #2ecc71; /* Hijau clean dan modern */
+            color: #ffffff;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: opacity 0.3s ease;
+            text-align: center;
+        ">
+            <i class="fas fa-check-circle" style="margin-right: 8px;"></i>
+            Message sent successfully!
+        </div>
+
+
+    </div> <!-- End of .content -->
+
+    <!-- === TOGGLE FUNCTION UNTUK SIDEBAR DI MOBILE === -->
+    <div id="overlay"></div>
+
+    <script>
+    const toggleBtn = document.getElementById("btn-toggle");
+    const sidebar = document.querySelector(".sidebar");
+    const overlay = document.getElementById("overlay");
+    const sidebarLinks = document.querySelectorAll(".sidebar .menu a");
+
+    toggleBtn.addEventListener("click", () => {
+        sidebar.classList.add("active");
+        overlay.style.display = "block";
+        toggleBtn.classList.add("hide");
+    });
+
+    overlay.addEventListener("click", () => {
+        sidebar.classList.remove("active");
+        overlay.style.display = "none";
+        toggleBtn.classList.remove("hide");
+    });
+
+    sidebarLinks.forEach(link => {
+        link.addEventListener("click", () => {
+            if (window.innerWidth <= 768) {
+                sidebar.classList.remove("active");
+                overlay.style.display = "none";
+                toggleBtn.classList.remove("hide");
+            }
+        });
+    });
+
+    // TAMBAHAN: Script untuk mengirim form dan menampilkan popup sukses
+    const form = document.getElementById("contactForm");
+    const popup = document.getElementById("popup");
+
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault(); // mencegah reload
+
+        const formData = new FormData(form);
+
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.ok) {
+            form.reset(); // bersihkan form
+            popup.style.display = "block"; // tampilkan popup
+            setTimeout(() => {
+                popup.style.display = "none"; // hilangkan popup setelah 3 detik
+            }, 3000);
+        } else {
+            alert("There was an error sending your message. Please try again.");
+        }
+    });
+    </script>
+</body>
+</html>

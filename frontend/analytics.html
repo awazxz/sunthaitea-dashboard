@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+      <!-- font -->
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
+        rel="stylesheet"
+      />
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet"
+      />  
+    <title>Analytics Report</title>
+</head>
+<body>
+    <!-- === TOGGLE SIDEBAR BUTTON UNTUK MOBILE === -->
+    <button id="btn-toggle" aria-label="Toggle Sidebar">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="sidebar">
+        <div class="logo">
+            <img src="image/sunthaitea.jpg" alt="Sun Thai Tea Logo">
+        </div>
+        <ul class="menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="analytics.html" class="active"><i class="fas fa-chart-line"></i> Analytics</a></li>
+            <li><a href="sales_report.html"><i class="fas fa-file-alt"></i> Sales Report</a></li>
+            <li><a href="data.html"><i class="fas fa-database"></i> Data</a></li>
+            <li><a href="contact_us.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <header class="header">
+            <h1>Analytics Report</h1>
+            <p>Compare the accuracy of SARIMA and SARIMAX models and analyze the predictions</p>
+        </header>
+
+        <!-- Filter Section -->
+        <section class="filter-container">
+            <button class="filter-button">
+                <i class="fas fa-filter"></i>
+                <select id="categoryFilter">
+                    <option value="" disabled selected>Choose a month</option>
+                    <option value="clear">Clear</option>
+                </select>
+            </button>
+            <button id="refresh-forecast-btn" class="filter-button">
+                <i class="fas fa-sync-alt"></i> Refresh Forecast
+            </button>
+        </section>
+        <p id="refresh-status" style="text-align:center; font-size: 13px; color: #555;"></p>
+
+        <!-- Charts Section -->
+        <div class="chart-section">
+            <div class="chart-box">
+                <h3>SARIMA Prediction</h3>
+                <canvas id="sarima-analytics-chart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h3>SARIMAX Prediction</h3>
+                <canvas id="sarimax-analytics-chart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h3>Mean Absolute Percentage Error</h3>
+                <canvas id="mape-comparison-chart"></canvas>
+            </div>
+        </div>
+        <!-- Summary Report Section -->
+        <div class="summary-report">
+            <h3>Summary Report</h3>
+            <p>The SARIMAX model achieves a lower MAPE (<span id="sarimax-mape">0</span>%) compared to the SARIMA model (<span id="sarima-mape">0</span>%), indicating better accuracy in predictions.</p>
+            <p>Based on the analysis, the SARIMAX model is recommended for future forecasting due to its higher accuracy and stability.</p>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script/config.js"></script>
+    <script src="script/analytics.js"></script>
+    <!-- === TOGGLE FUNCTION UNTUK SIDEBAR DI MOBILE === -->
+    <!-- Overlay -->
+    <div id="overlay"></div>
+
+    <script>
+    const toggleBtn = document.getElementById("btn-toggle");
+    const sidebar = document.querySelector(".sidebar");
+    const overlay = document.getElementById("overlay");
+    const sidebarLinks = document.querySelectorAll(".sidebar .menu a");
+
+    toggleBtn.addEventListener("click", () => {
+        sidebar.classList.add("active");
+        overlay.style.display = "block";
+        toggleBtn.classList.add("hide");
+    });
+
+    overlay.addEventListener("click", () => {
+        sidebar.classList.remove("active");
+        overlay.style.display = "none";
+        toggleBtn.classList.remove("hide");
+    });
+
+    sidebarLinks.forEach(link => {
+        link.addEventListener("click", () => {
+        if (window.innerWidth <= 768) {
+            sidebar.classList.remove("active");
+            overlay.style.display = "none";
+            toggleBtn.classList.remove("hide");
+        }
+        });
+    });
+    </script>
+</body>
+</html>

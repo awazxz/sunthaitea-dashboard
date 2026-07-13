@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data - Sun Thai Tea</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css">
+
+    <!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Moment.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+
+<!-- DataTables -->
+<script defer src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+
+<!-- Plugin Sorting DataTables untuk Tanggal -->
+<script defer src="https://cdn.datatables.net/plug-ins/1.12.1/sorting/datetime-moment.js"></script>
+
+<!-- PapaParse untuk parsing CSV -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+
+<!-- File JavaScript utama -->
+<script src="script/config.js"></script>
+<script defer src="script/data_page.js"></script>
+
+</head>
+<body>
+    <button id="btn-toggle" aria-label="Toggle Sidebar">
+        <i class="fas fa-bars"></i>
+    </button>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="image/sunthaitea.jpg" alt="Sun Thai Tea Logo">
+        </div>
+        <ul class="menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+            <li><a href="sales_report.html"><i class="fas fa-file-alt"></i> Sales Report</a></li>
+            <li><a href="data.html" class="active"><i class="fas fa-database"></i> Data</a></li>
+            <li><a href="contact_us.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+        </ul>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <header class="header">
+            <h1>Sales Overview</h1>
+            <p>Explore sales data</p>
+        </header>
+
+        <!-- Filter & Search Section -->
+        <section class="filter-container">
+            <label for="categoryFilter">Filter by Month:</label>
+            <select id="categoryFilter">
+                <option value="all">All Months</option>
+            </select>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div id="loading-message" style="text-align: center; font-size: 16px; margin-top: 20px;">
+            <p>Loading data... Please wait.</p>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-container">
+            <table id="data-table">
+                <thead>
+                    <tr>
+                        <th>Day/Date</th>
+                        <th>Production</th>
+                        <th>Outlet</th>
+                        <th>Operational</th>
+                        <th>Operational Cost</th>
+                        <th>Turnover</th>
+                        <th>Profit</th>
+                        <th>SARIMAX Prediction</th>
+                        <th>Month</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data akan di-load dari CSV oleh JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- === TOGGLE FUNCTION UNTUK SIDEBAR DI MOBILE === -->
+    <!-- Overlay -->
+    <div id="overlay"></div>
+
+    <script>
+    const toggleBtn = document.getElementById("btn-toggle");
+    const sidebar = document.querySelector(".sidebar");
+    const overlay = document.getElementById("overlay");
+    const sidebarLinks = document.querySelectorAll(".sidebar .menu a");
+
+    toggleBtn.addEventListener("click", () => {
+        sidebar.classList.add("active");
+        overlay.style.display = "block";
+        toggleBtn.classList.add("hide");
+    });
+
+    overlay.addEventListener("click", () => {
+        sidebar.classList.remove("active");
+        overlay.style.display = "none";
+        toggleBtn.classList.remove("hide");
+    });
+
+    sidebarLinks.forEach(link => {
+        link.addEventListener("click", () => {
+        if (window.innerWidth <= 768) {
+            sidebar.classList.remove("active");
+            overlay.style.display = "none";
+            toggleBtn.classList.remove("hide");
+        }
+        });
+    });
+    </script>
+</body>
+</html>
